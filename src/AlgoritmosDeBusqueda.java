@@ -21,5 +21,22 @@ public class AlgoritmosDeBusqueda {
         this.comparacionesHash = comparacionesHash;
     }
 
-    
+    public int binarySearch(int[] array, int dataFind){
+        machetazosBinarios=0;
+        
+        int inicio=0;
+        int size=array.length -1;
+        int middle;
+
+        while (inicio <= size) {
+            machetazosBinarios++;
+            middle=(inicio+size)/2;
+
+            if (array[middle]== dataFind) {
+                return middle;
+            }else if(array[middle] > dataFind){size=middle -1;}
+            else{inicio=middle+1;}
+        }
+        return -1;
+    }
 }
