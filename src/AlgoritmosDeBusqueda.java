@@ -100,4 +100,20 @@ public class AlgoritmosDeBusqueda {
         }
         return -1;
     }
+
+     public void OrdenamientoShellSort(int[] array) {
+        int saltos = array.length / 2;
+        while (saltos > 0) {
+            for (int i = saltos; i < array.length; i++) {
+                int aux = array[i];
+                int j = i;
+                while (j >= saltos && array[j - saltos] > aux) {
+                    array[j] = array[j - saltos];
+                    j = j - saltos;
+                }
+                array[j] = aux;
+            }
+            saltos = saltos / 2;
+        }
+    }
 }
