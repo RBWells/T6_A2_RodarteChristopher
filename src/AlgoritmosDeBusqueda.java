@@ -39,4 +39,65 @@ public class AlgoritmosDeBusqueda {
         }
         return -1;
     }
+     public int hashFunctionSearch(int[] array, int dataFind){
+        pasadasHash=0;
+        comparacionesHash=0;
+
+        int tamaño=array.length;
+
+        int capacidad=tamaño*2+1;
+        int[] tablaHash=new int[capacidad];
+        int[] posiciones=new int[capacidad];
+
+        for (int i = 0; i < capacidad; i++) {
+            pasadasHash++;
+            tablaHash[i]=-1;
+        }
+        for (int i = 0; i < tamaño; i++) {
+            pasadasHash++;
+
+            int posicion=array[i]%capacidad;
+
+            while (true) {
+                comparacionesHash++;
+                if (tablaHash[posicion]==-1) {
+                    break;
+                }
+                comparacionesHash++;
+
+                if (tablaHash[posicion]== array[i]) {
+                    break;
+                }
+                posicion=(posicion+1)%capacidad;
+                pasadasHash++;
+            }
+            if (tablaHash[posicion]==-1) {
+                tablaHash[posicion]=array[i];
+                posiciones[posicion]=i;
+            }
+        }
+        int posicion=dataFind%capacidad;
+        int inicio=posicion;
+
+        while (true) {
+            pasadasHash++;
+            comparacionesHash++;
+
+            if (tablaHash[posicion]==-1) {
+                break;
+            }
+            comparacionesHash++;
+
+            if (tablaHash[posicion]==dataFind) {
+                return posiciones[posicion];
+            }
+
+            posicion=(posicion+1)%capacidad;
+
+            if (posicion==inicio) {
+                break;
+            }
+        }
+        return -1;
+    }
 }
